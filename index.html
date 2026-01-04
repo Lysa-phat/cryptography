@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptography</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23000'/%3E%3Cstop offset='100%25' stop-color='%23111'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' fill='url(%23bg)'/%3E%3Cpath stroke='%2300ff00' stroke-width='0.5' fill='none' d='M2 8h6M26 8h4M2 16h4M28 16h2M2 24h8M24 24h6'/%3E%3Cpath stroke='%2300ff00' stroke-width='0.5' fill='none' d='M8 2v6M16 2v4M24 2v6M8 26v4M16 28v2M24 26v4'/%3E%3Ccircle cx='8' cy='8' r='1' fill='%2300ff00'/%3E%3Ccircle cx='24' cy='8' r='1' fill='%2300ff00'/%3E%3Ccircle cx='8' cy='24' r='1' fill='%2300ff00'/%3E%3Ccircle cx='24' cy='24' r='1' fill='%2300ff00'/%3E%3Cpath fill='%2300ff00' d='M16 10c-2.2 0-4 1.8-4 4v2h-1c-0.6 0-1 0.4-1 1v6c0 0.6 0.4 1 1 1h10c0.6 0 1-0.4 1-1v-6c0-0.6-0.4-1-1-1h-1v-2c0-2.2-1.8-4-4-4zm0 1.5c1.4 0 2.5 1.1 2.5 2.5v2h-5v-2c0-1.4 1.1-2.5 2.5-2.5zm0 6c0.8 0 1.5 0.7 1.5 1.5s-0.7 1.5-1.5 1.5-1.5-0.7-1.5-1.5 0.7-1.5 1.5-1.5z'/%3E%3C/svg%3E" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cryptography</h1>
+        </header>
+
+        <nav class="navbar">
+            <button class="nav-btn active" onclick="switchTab('home')">Home</button>
+            <div class="dropdown" id="dropdown">
+                <button class="nav-btn dropdown-btn" onclick="toggleDropdown()">
+                    Classical Cryptography
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="dropdown-content" id="dropdownContent">
+                    <button onclick="selectDropdownItem('caesar')">Caesar Cipher</button>
+                    <button onclick="selectDropdownItem('shift')">General Shift Cipher</button>
+                    <button onclick="selectDropdownItem('affine')">Affine Cipher</button>
+                    <button onclick="selectDropdownItem('transposition')">Transposition Cipher</button>
+                </div>
+            </div>
+            <button class="nav-btn" onclick="switchTab('rsa')">RSA Cryptography</button>
+        </nav>
+
+        <div class="content">
+            <!-- Home Tab -->
+            <div id="home" class="tab-content active">
+                <div class="university-header">
+                    <div class="logo-left">
+                        <img src="Rupp-logo-no bg color.png" alt="Logo 1">
+                    </div>
+                    <div class="university-info">
+                        <h2>Royal University of Phnom Penh</h2>
+                        <h3>Faculty of Engineering</h3>
+                        <h4>Department of IT Engineering</h4>
+                        <br><br>
+                        
+                        <div class="course-info">
+                            <p class="course-title">Cryptography</p>
+                            <br><br>
+                            <p>Discrete Math</p>
+                            <p>Lecturer: LIM Seyha</p>
+                            <p>Name1</p>
+                            <p>Name2</p>
+                            <p>Name3</p>
+                            <div class="bottom-info">
+                                <span class="semester-info">ITE Generation 11 - Year 2, Semester 1</span>
+                                <span class="academic-year">Academic Year 2025-2026</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="logo-right">
+                        <img src="eng-fal-png.png" alt="Logo 2">
+                    </div>
+                </div>
+                
+                <div class="crypto-introduction">
+                    <h2>Introduction to Cryptography</h2>
+                    
+                    <div class="intro-content">
+                        <p>Cryptography is the science of securing information by transforming it into an unreadable format for unauthorized users. It combines mathematics, computer science, and engineering to protect data confidentiality, integrity, and authenticity in our digital world.</p>
+                        
+                        <h3>Historical Overview</h3>
+                        <p>Cryptography has ancient roots dating back thousands of years:</p>
+                        <ul>
+                            <li><strong>Ancient Egypt (1900 BCE):</strong> Hieroglyphic substitutions in tomb inscriptions</li>
+                            <li><strong>Sparta (5th century BCE):</strong> Scytale cipher using wooden rods</li>
+                            <li><strong>Roman Empire:</strong> Caesar cipher for military communications</li>
+                            <li><strong>Medieval Period:</strong> Polyalphabetic ciphers and frequency analysis</li>
+                            <li><strong>World Wars:</strong> Enigma machine and mechanical encryption devices</li>
+                            <li><strong>Computer Age (1970s):</strong> DES algorithm and modern cryptography birth</li>
+                            <li><strong>1976:</strong> Public-key cryptography revolution by Diffie-Hellman</li>
+                            <li><strong>Present Day:</strong> Quantum cryptography and post-quantum algorithms</li>
+                        </ul>
+                        
+                        <h3>Types of Cryptography</h3>
+                        <div class="crypto-types">
+                            <div class="crypto-type">
+                                <h4>Symmetric Cryptography</h4>
+                                <p>Uses the same key for encryption and decryption. Fast and efficient for large data.</p>
+                                <p><strong>Examples:</strong> AES, DES, Caesar Cipher</p>
+                            </div>
+                            <div class="crypto-type">
+                                <h4>Asymmetric Cryptography</h4>
+                                <p>Uses different keys for encryption and decryption (public/private key pairs).</p>
+                                <p><strong>Examples:</strong> RSA, ECC, Diffie-Hellman</p>
+                            </div>
+                            <div class="crypto-type">
+                                <h4>Hash Functions</h4>
+                                <p>One-way functions that produce fixed-size outputs from variable inputs.</p>
+                                <p><strong>Examples:</strong> SHA-256, MD5, BLAKE2</p>
+                            </div>
+                        </div>
+                        
+                        <h3>Modern Applications</h3>
+                        <ul>
+                            <li><strong>Internet Security:</strong> HTTPS, SSL/TLS protocols for web browsing</li>
+                            <li><strong>Digital Banking:</strong> Secure online transactions and ATM communications</li>
+                            <li><strong>Messaging Apps:</strong> End-to-end encryption in WhatsApp, Signal</li>
+                            <li><strong>Cryptocurrencies:</strong> Bitcoin, Ethereum blockchain security</li>
+                            <li><strong>Digital Signatures:</strong> Document authentication and non-repudiation</li>
+                            <li><strong>Password Storage:</strong> Hashing and salting user credentials</li>
+                            <li><strong>VPNs:</strong> Secure tunneling for remote access</li>
+                            <li><strong>Cloud Storage:</strong> Protecting data at rest and in transit</li>
+                        </ul>
+                        
+                        <h3>Why Cryptography Matters</h3>
+                        <p>In our interconnected digital world, cryptography is essential for:</p>
+                        <ul>
+                            <li><strong>Privacy Protection:</strong> Keeping personal information confidential</li>
+                            <li><strong>Data Integrity:</strong> Ensuring information hasn't been tampered with</li>
+                            <li><strong>Authentication:</strong> Verifying identity of users and systems</li>
+                            <li><strong>Non-repudiation:</strong> Preventing denial of actions or transactions</li>
+                            <li><strong>Economic Security:</strong> Protecting financial systems and commerce</li>
+                            <li><strong>National Security:</strong> Safeguarding government and military communications</li>
+                        </ul>
+                        
+                        <div class="learning-note">
+                            <h4>About This Project</h4>
+                            <p>This educational website demonstrates two fundamental cryptographic algorithms: the classical Caesar Cipher and the modern RSA algorithm. These examples illustrate the evolution from simple substitution ciphers to complex mathematical cryptosystems that secure our digital infrastructure today.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Caesar Cipher Tab -->
+            <div id="caesar" class="tab-content">
+                <div class="intro-section">
+                    <h2>Caesar Cipher</h2>
+                    <p>The Caesar Cipher is a substitution cipher named after Julius Caesar, who used it for military communications. Each letter in the plaintext is shifted a fixed number of positions down the alphabet.</p>
+                    
+                    <p><strong>Algorithm:</strong></p>
+                    <ul>
+                        <li>Select a shift value (key) between 1 and 25</li>
+                        <li>Replace each letter with the letter n positions ahead in the alphabet</li>
+                        <li>Wraps around at the end: with shift 3, X becomes A, Y becomes B, Z becomes C</li>
+                        <li>Non-alphabetic characters remain unchanged</li>
+                    </ul>
+                    
+                    <p><strong>Example:</strong> With shift value 3, "HELLO" encrypts to "KHOOR"</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Usage Instructions</h4>
+                    <ul>
+                        <li>Enter plaintext or ciphertext in the message field</li>
+                        <li>Specify the shift value (1-25) for Encrypt/Decrypt</li>
+                        <li>Use <strong>Brute Force</strong> to try all possible shifts (1-25) when you don't know the key</li>
+                        <li>Results appear in the output section below</li>
+                    </ul>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Implementation</h3>
+                    
+                    <div class="input-group">
+                        <label for="caesarInput">Message</label>
+                        <textarea id="caesarInput" placeholder="Enter your message..." onclick="clearMessageError()" oninput="clearMessageError()"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="caesarShift">Shift Value</label>
+                        <input type="number" id="caesarShift" value="3" onclick="clearShiftError()" oninput="clearShiftError()">
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="caesarEncrypt()">Encrypt</button>
+                        <button class="btn-primary" onclick="caesarDecrypt()">Decrypt</button>
+                        <button class="btn-primary" onclick="caesarBruteForce()">Brute Force</button>
+                        <button class="btn-secondary" onclick="clearCaesar()">Clear</button>
+                    </div>
+
+                    <div id="caesarAnimation" class="hacking-animation">
+                        <div class="loading-container">
+                            <div class="loading-text">PROCESSING...</div>
+                            <div class="loading-bar">
+                                <div class="loading-progress"></div>
+                            </div>
+                            <div class="matrix-text"></div>
+                        </div>
+                    </div>
+
+                    <div class="output-section">
+                        <div class="output-header">
+                            <h4>Output</h4>
+                            <button class="copy-btn" onclick="copyToClipboard('caesarOutput')">Copy</button>
+                        </div>
+                        <div id="caesarOutput" class="output-text">Result will be displayed here</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- General Shift Cipher Tab -->
+            <div id="shift" class="tab-content">
+                <div class="intro-section">
+                    <h2>General Shift Cipher</h2>
+                    <p>The General Shift Cipher extends the Caesar cipher concept by allowing custom alphabets and different shift patterns. It can work with any character set, not just A-Z.</p>
+                    
+                    <p><strong>Algorithm:</strong></p>
+                    <ul>
+                        <li>Define a custom alphabet or character set</li>
+                        <li>Apply shift transformation to each character in the set</li>
+                        <li>Supports numbers, symbols, and mixed character sets</li>
+                        <li>Maintains character positions within the defined alphabet</li>
+                    </ul>
+                    
+                    <p><strong>Example:</strong> With alphabet "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789" and shift 5</p>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Implementation</h3>
+                    
+                    <div class="input-group">
+                        <label for="shiftInput">Message</label>
+                        <textarea id="shiftInput" placeholder="Enter your message..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="shiftAlphabet">Custom Alphabet</label>
+                        <input type="text" id="shiftAlphabet" value="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789" placeholder="Define your character set">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="shiftValue">Shift Value</label>
+                        <input type="number" id="shiftValue" value="3">
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="shiftEncrypt()">Encrypt</button>
+                        <button class="btn-primary" onclick="shiftDecrypt()">Decrypt</button>
+                        <button class="btn-primary" onclick="shiftBruteForce()">Brute Force</button>
+                        <button class="btn-secondary" onclick="clearShift()">Clear</button>
+                    </div>
+
+                    <div class="output-section">
+                        <div class="output-header">
+                            <h4>Output</h4>
+                            <button class="copy-btn" onclick="copyToClipboard('shiftOutput')">Copy</button>
+                        </div>
+                        <div id="shiftOutput" class="output-text">Result will be displayed here</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Affine Cipher Tab -->
+            <div id="affine" class="tab-content">
+                <div class="intro-section">
+                    <h2>Affine Cipher</h2>
+                    <p>The Affine Cipher combines multiplication and addition operations. Each letter is mapped to its numeric equivalent, encrypted using the function (ax + b) mod m, where 'a' and 'b' are keys.</p>
+                    
+                    <p><strong>Algorithm:</strong></p>
+                    <ul>
+                        <li>Convert letters to numbers (A=0, B=1, ..., Z=25)</li>
+                        <li>Apply formula: E(x) = (ax + b) mod 26</li>
+                        <li>For decryption: D(x) = a⁻¹(x - b) mod 26</li>
+                        <li>'a' must be coprime to 26 (gcd(a,26) = 1)</li>
+                    </ul>
+                    
+                    <p><strong>Example:</strong> With a=5, b=8: "HELLO" → "RCLLA"</p>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Implementation</h3>
+                    
+                    <div class="input-group">
+                        <label for="affineInput">Message</label>
+                        <textarea id="affineInput" placeholder="Enter your message..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="affineA">Key A (must be coprime to 26)</label>
+                        <input type="number" id="affineA" value="5">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="affineB">Key B</label>
+                        <input type="number" id="affineB" value="8">
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="affineEncrypt()">Encrypt</button>
+                        <button class="btn-primary" onclick="affineDecrypt()">Decrypt</button>
+                        <button class="btn-primary" onclick="affineBruteForce()">Brute Force</button>
+                        <button class="btn-secondary" onclick="clearAffine()">Clear</button>
+                    </div>
+
+                    <div class="output-section">
+                        <div class="output-header">
+                            <h4>Output</h4>
+                            <button class="copy-btn" onclick="copyToClipboard('affineOutput')">Copy</button>
+                        </div>
+                        <div id="affineOutput" class="output-text">Result will be displayed here</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transposition Cipher Tab -->
+            <div id="transposition" class="tab-content">
+                <div class="intro-section">
+                    <h2>Transposition Cipher</h2>
+                    <p>The Transposition Cipher rearranges the positions of characters according to a specific system, rather than replacing them. This implementation uses columnar transposition with a keyword.</p>
+                    
+                    <p><strong>Algorithm:</strong></p>
+                    <ul>
+                        <li>Write message in rows under columns defined by the key</li>
+                        <li>Key can be a numeric sequence (e.g., "3142") or keyword</li>
+                        <li>For numeric keys: columns are read in the order specified</li>
+                        <li>For keyword keys: columns numbered by alphabetical order</li>
+                        <li>Read columns in key order to create ciphertext</li>
+                    </ul>
+                    
+                    <p><strong>Example:</strong> Key "3142", message "HELLO" → "ELOHL"</p>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Implementation</h3>
+                    
+                    <div class="input-group">
+                        <label for="transInput">Message</label>
+                        <textarea id="transInput" placeholder="Enter your message..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="transKey">Key (numeric like "3142" or keyword like "CRYPTO")</label>
+                        <input type="text" id="transKey" value="3142" placeholder="Enter numeric key or keyword">
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="transEncrypt()">Encrypt</button>
+                        <button class="btn-primary" onclick="transDecrypt()">Decrypt</button>
+                        <button class="btn-secondary" onclick="clearTrans()">Clear</button>
+                    </div>
+
+                    <div class="output-section">
+                        <div class="output-header">
+                            <h4>Output</h4>
+                            <button class="copy-btn" onclick="copyToClipboard('transOutput')">Copy</button>
+                        </div>
+                        <div id="transOutput" class="output-text">Result will be displayed here</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RSA Cipher Tab -->
+            <div id="rsa" class="tab-content">
+                <div class="intro-section">
+                    <h2>RSA Cryptography</h2>
+                    <p>RSA is an asymmetric cryptographic algorithm based on the mathematical difficulty of factoring large prime numbers. This is a simplified educational implementation using basic RSA mathematics.</p>
+                    
+                    <p><strong>How it works:</strong></p>
+                    <ul>
+                        <li><strong>Key Generation:</strong> Uses two prime numbers (p, q) to create public and private keys</li>
+                        <li><strong>Public Key:</strong> (n, e) where n = p × q and e is usually 65537</li>
+                        <li><strong>Private Key:</strong> (n, d) where d is the modular inverse of e</li>
+                        <li><strong>Encryption:</strong> ciphertext = message^e mod n</li>
+                        <li><strong>Decryption:</strong> message = ciphertext^d mod n</li>
+                    </ul>
+                    
+                    <p><strong>Note:</strong> This is a simplified version for educational purposes only.</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>Usage Instructions</h4>
+                    <ul>
+                        <li>Generate a key pair by clicking "Generate Keys"</li>
+                        <li>Enter a <strong>message</strong> to encrypt (text will be converted to numbers)</li>
+                        <li>The encrypted result will be numbers separated by spaces</li>
+                        <li>Copy the encrypted text to decrypt it back to the original message</li>
+                        <li>Works with any text message like Caesar cipher</li>
+                    </ul>
+                </div>
+
+                <div class="tool-section">
+                    <h3>Key Generation</h3>
+                    <button class="btn-primary" onclick="generateRSAKeys()" style="width: 100%; margin-bottom: 25px;">Generate Keys</button>
+                    
+                    <div id="keyGenAnimation" class="hacking-animation">
+                        <div class="loading-container">
+                            <div class="loading-text">PROCESSING...</div>
+                            <div class="loading-bar">
+                                <div class="loading-progress"></div>
+                            </div>
+                            <div class="matrix-text"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="rsaKeys" class="key-display" style="display: none;">
+                        <h4>RSA Key Pair</h4>
+                        <p style="color: #b0b0b0; margin-bottom: 10px; font-size: 0.9em;">Public Key (n, e):</p>
+                        <div class="key-value" id="publicKey"></div>
+                        <p style="color: #b0b0b0; margin: 15px 0 10px 0; font-size: 0.9em;">Private Key (n, d):</p>
+                        <div class="key-value" id="privateKey"></div>
+                    </div>
+
+                    <h3 style="margin-top: 40px;">Encryption / Decryption</h3>
+                    
+                    <div class="input-group">
+                        <label for="rsaInput">Message</label>
+                        <textarea id="rsaInput" placeholder="Generate keys, then enter your message..." onclick="clearRsaMessageError()" oninput="clearRsaMessageError()"></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="rsaEncrypt()">Encrypt</button>
+                        <button class="btn-primary" onclick="rsaDecrypt()">Decrypt</button>
+                        <button class="btn-secondary" onclick="clearRSA()">Clear</button>
+                    </div>
+
+                    <div id="rsaAnimation" class="hacking-animation">
+                        <div class="loading-container">
+                            <div class="loading-text">PROCESSING...</div>
+                            <div class="loading-bar">
+                                <div class="loading-progress"></div>
+                            </div>
+                            <div class="matrix-text"></div>
+                        </div>
+                    </div>
+
+                    <div class="output-section">
+                        <div class="output-header">
+                            <h4>Output</h4>
+                            <button class="copy-btn" onclick="copyToClipboard('rsaOutput')">Copy</button>
+                        </div>
+                        <div id="rsaOutput" class="output-text">Result will be displayed here</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="caesar.js"></script>
+    <script src="shift.js"></script>
+    <script src="affine.js"></script>
+    <script src="transposition.js"></script>
+    <script src="rsa.js"></script>
+</body>
+</html>
