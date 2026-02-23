@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cryptography</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Cpath fill='%2300ff00' d='M16 4a7 7 0 0 0-7 7v3H7v14h18V14h-2v-3a7 7 0 0 0-7-7zm0 2a5 5 0 0 1 5 5v3H11v-3a5 5 0 0 1 5-5zm-7 9h14v10H9V15zm7 2a2 2 0 0 0-2 2v2a2 2 0 1 0 4 0v-2a2 2 0 0 0-2-2z'/%3E%3C/svg%3E">    
+    <link rel="icon" href="favicon1.png">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -70,7 +70,7 @@
                     <h2>Introduction to Cryptography</h2>
                     
                     <div class="intro-content">
-                        <p>Cryptography is the science of securing information by transforming it into an unreadable format for unauthorized users. It combines mathematics, computer science, and engineering to protect data confidentiality, integrity, and authenticity in our digital world.</p>
+                        <p>Cryptography is the science of protecting information using mathematical techniques to ensure confidentiality, integrity, and authentication. It transforms readable data into unreadable form, preventing unauthorized access and tampering.</p>
                         
                         <h3>Historical Overview</h3>
                         <p>Cryptography has ancient roots dating back thousands of years:</p>
@@ -126,11 +126,6 @@
                             <li><strong>Economic Security:</strong> Protecting financial systems and commerce</li>
                             <li><strong>National Security:</strong> Safeguarding government and military communications</li>
                         </ul>
-                        
-                        <div class="learning-note">
-                            <h4>About This Project</h4>
-                            <p>This educational website demonstrates two fundamental cryptographic algorithms: the classical Caesar Cipher and the modern RSA algorithm. These examples illustrate the evolution from simple substitution ciphers to complex mathematical cryptosystems that secure our digital infrastructure today.</p>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -356,28 +351,32 @@
             <div id="rsa" class="tab-content">
                 <div class="intro-section">
                     <h2>RSA Cryptography</h2>
-                    <p>RSA is an asymmetric cryptographic algorithm based on the mathematical difficulty of factoring large prime numbers. This is a simplified educational implementation using basic RSA mathematics.</p>
+                    <p>RSA Algorithm is based on factorization of large numbers and modular arithmetic for encrypting and decrypting data. The modular inverse is computed using the <strong>Extended Euclidean Algorithm</strong>.</p>
                     
                     <p><strong>How it works:</strong></p>
                     <ul>
-                        <li><strong>Key Generation:</strong> Uses two prime numbers (p, q) to create public and private keys</li>
-                        <li><strong>Public Key:</strong> (n, e) where n = p × q and e is usually 65537</li>
-                        <li><strong>Private Key:</strong> (n, d) where d is the modular inverse of e</li>
-                        <li><strong>Encryption:</strong> ciphertext = message^e mod n</li>
-                        <li><strong>Decryption:</strong> message = ciphertext^d mod n</li>
+                        <li><strong>Key Generation:</strong> Select two distinct prime numbers (p, q).</li>
+                        <li><strong>Modulus (n):</strong> Calculate n = p &times; q.</li>
+                        <li><strong>Totient Function (&phi;):</strong> Calculate &phi;(n) = (p - 1)(q - 1).</li>
+                        <li><strong>Public Key:</strong> (n, e) where GCD(e, &phi;(n)) = 1 and 1 &lt; e &lt; &phi;(n).</li>
+                        <li><strong>Private Key:</strong> (n, d) where d &equiv; e<sup>-1</sup> mod &phi;(n), computed via <strong>Extended Euclidean Algorithm</strong>.</li>
+                        <li><strong>Letter Encoding:</strong> A=00, B=01, ..., Z=25, Space=99.</li>
+                        <li><strong>Blocking:</strong> Digit codes are grouped into blocks that are less than n.</li>
+                        <li><strong>Encryption:</strong> C = M<sup>e</sup> mod n (per block)</li>
+                        <li><strong>Decryption:</strong> M = C<sup>d</sup> mod n (per block)</li>
                     </ul>
-                    
-                    <p><strong>Note:</strong> This is a simplified version for educational purposes only.</p>
-                </div>
+                    <p><em>Note: This is a demonstration of how RSA works. Industrial-level RSA uses much larger primes.</em></p>
+
 
                 <div class="info-box">
                     <h4>Usage Instructions</h4>
                     <ul>
                         <li>Generate a key pair by clicking "Generate Keys"</li>
-                        <li>Enter a <strong>message</strong> to encrypt (text will be converted to numbers)</li>
-                        <li>The encrypted result will be numbers separated by spaces</li>
-                        <li>Copy the encrypted text to decrypt it back to the original message</li>
-                        <li>Works with any text message like Caesar cipher</li>
+                        <li>Enter a <strong>message</strong></li>
+                        <li>Letters are encoded as two-digit numbers (A=00, B=01, ..., Z=25)</li>
+                        <li>Digits are grouped into blocks, each block encrypted as M<sup>e</sup> mod n</li>
+                        <li>To decrypt, paste the space-separated ciphertext numbers</li>
+                        <li>Full step-by-step computation is shown in the output</li>
                     </ul>
                 </div>
 

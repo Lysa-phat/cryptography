@@ -487,6 +487,7 @@ button {
     border-radius: 2px;
     min-height: 80px;
     word-break: break-all;
+    white-space: pre-wrap;
     font-family: 'Courier New', monospace;
     color: #e0e0e0;
     font-size: 0.9em;
@@ -519,6 +520,7 @@ button {
     margin-top: 8px;
     font-size: 0.85em;
     color: #b0b0b0;
+    line-height: 1.8;
 }
 
 .info-box {
